@@ -76,6 +76,8 @@ import SwiftUI
             MediaService.shared.stop()
             LyricsService.shared.update()
             notch?.stop(); notch = nil
+            EdgeLight.shared.set(false)
+            PhotoWindow.shared.close()
         }
         nameMenu()
     }
@@ -157,6 +159,13 @@ import SwiftUI
         case "mac": m.page = .mac; BatteryService.shared.start(); m.setExpanded(true)
         case "lyrics": LyricsService.shared.loadDemo(from: 81)
         case "lyricscheck": LyricsService.shared.check([("Blinding Lights", "The Weeknd", 200), ("Tamally Maak", "Amr Diab", 269), ("Here Comes The Sun - Remastered 2009", "The Beatles", 185), ("Zzqx Not A Song", "Nobody Qqz", 100)])
+        case "mirror", "mirrorphoto", "mirrorsave":
+            MirrorService.shared.loadDemo(photos: 5)
+            m.page = .mirror; m.setExpanded(true)
+            if name == "mirrorphoto" { PhotoWindow.shared.open(MirrorService.shared.photos[2].id) }
+            if name == "mirrorsave" { MirrorService.shared.checkSaving(FileManager.default.temporaryDirectory.appendingPathComponent("lamha-check")) }
+        case "light": MirrorService.shared.loadDemo(photos: 5); m.page = .mirror; m.setExpanded(true); EdgeLight.shared.set(true)
+        case "mirrorcheck": MirrorService.shared.check()
         case "volume": m.show(.volume(0.56, muted: false), for: 60)
         case "brightness": m.show(.brightness(0.75), for: 60)
         case "device": m.show(.device("AirPods Pro", battery: "L 92  R 88"), for: 60)

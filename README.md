@@ -4,7 +4,7 @@
 
 <h1>Lamha: a notch app for Mac</h1>
 
-**A free, native macOS app that turns the MacBook notch into a Dynamic Island-style space for music, synced lyrics, clipboard history, files, a Pomodoro timer and system stats.**
+**A free, native macOS app that turns the MacBook notch into a Dynamic Island-style space for music, synced lyrics, a camera mirror with a ring light, clipboard history, files, a Pomodoro timer and system stats.**
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1d1d1f?logo=apple&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white)
@@ -18,7 +18,7 @@
 
 ---
 
-*Lamha* (لمحة) is Arabic for "a glimpse". It lives in the notch of your MacBook Pro or MacBook Air. While closed, it shows what is playing and gets out of the way. Click it and it opens into five tabs. Turn it off and everything goes back to Apple's own behaviour.
+*Lamha* (لمحة) is Arabic for "a glimpse". It lives in the notch of your MacBook Pro or MacBook Air. While closed, it shows what is playing and gets out of the way. Click it and it opens into six tabs. Turn it off and everything goes back to Apple's own behaviour.
 
 ## Features
 
@@ -29,6 +29,22 @@
 - Controls **Spotify** and **Apple Music**, and also picks up sound from browsers and other apps.
 - Shows your next two calendar events and the battery level.
 - One-click buttons for Do Not Disturb, Personal Focus, and an airplane mode that turns Wi-Fi and Bluetooth off together.
+
+### Camera mirror and photo queue
+
+<img src="docs/images/mirror.png" alt="Mirror tab with the live camera, a shutter button and a queue of photos" width="100%">
+
+Check how you look, then take as many photos in a row as you like. They wait in a queue inside the notch, in memory only, until you decide:
+
+- Click a photo to open it large in the middle of the screen, and use the arrow keys to compare.
+- Save one, or all of them, straight to the Desktop. Delete the rest.
+- Flip the picture, switch cameras (including an iPhone), and check that your microphone picks you up.
+
+### Ring light around the screen
+
+<img src="docs/images/light.png" alt="A golden light around the edge of the screen, with the mirror and a large photo open" width="100%">
+
+A soft light around the edge of your display, for photos and video calls. Pick from 12 colours, such as white, gold and blue, then set the tone, strength and thickness. White runs from cool to warm. Clicks pass through it, and it stays on until you turn it off.
 
 ### Clipboard history
 
@@ -152,6 +168,9 @@ The control panel opens when you launch Lamha. You can reach it later from the *
 | Permission | What it is for |
 | --- | --- |
 | **Accessibility** | Lets the volume and brightness keys drive the notch |
+| **Camera** | Shows the mirror and takes photos |
+| **Microphone** | Shows the level in the mirror's microphone check |
+| **Desktop folder** | Saves the photos you choose. macOS asks the first time |
 | **Calendar** | Shows your upcoming events |
 | **Automation** | Reads and controls Spotify and Apple Music. macOS asks the first time |
 | **Full Disk Access** | Shows the exact name of the active Focus |
@@ -168,6 +187,8 @@ The control panel opens when you launch Lamha. You can reach it later from the *
 | Swipe left or right on the closed notch | Change track |
 | Drag a file to the notch | Open the shelf |
 | Click the cover art | Open the player |
+| Click outside, or swipe up, in the Mirror tab | Close the mirror. It stays open while the pointer is away |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↩</kbd> <kbd>⌫</kbd> <kbd>esc</kbd> on a large photo | Previous, next, save, delete, close |
 | <kbd>⌥</kbd> <kbd>⇧</kbd> + volume or brightness key | Adjust in finer steps, with Apple's overlay replaced |
 
 Prefer hovering? Turn on **Notch & Tabs → Open on hover**.
@@ -177,6 +198,8 @@ Prefer hovering? Turn on **Notch & Tabs → Open on hover**.
 There is no account and no analytics.
 
 - **Clipboard** history lives in memory only and is never written to disk.
+- **Camera** runs only while the Mirror tab is open. Unsaved photos live in memory and are gone when you quit Lamha.
+- **Microphone** check reads the level only. Nothing is recorded.
 - **Lyrics**, while turned on, send the song's title and artist to [lrclib.net](https://lrclib.net). This only happens for Spotify and Apple Music, never for browsers.
 - **Cover art** for Spotify is downloaded from the address Spotify provides.
 - **Settings, shelf file paths and study totals** are stored on your Mac.
@@ -245,10 +268,11 @@ Swift, SwiftUI and AppKit, with no third-party packages.
 | `Control.swift` | The control panel |
 | `MediaService.swift`, `SystemMedia.swift`, `Lyrics.swift` | Players, sound from other apps, synced lyrics |
 | `SystemServices.swift`, `Modes.swift` | Volume, brightness, battery, calendar, Focus |
+| `Mirror.swift`, `EdgeLight.swift` | Camera, photo queue, large photo, screen light |
 | `Clipboard.swift`, `Study.swift`, `Dashboard.swift` | The clipboard, study and Mac stats tabs |
 | `Language.swift` | English and Arabic |
 
-To look at one state without real data, quit Lamha and start a demo. Other names include `study`, `shelf`, `mac`, `lyrics`, `volume` and `control:music`.
+To look at one state without real data, quit Lamha and start a demo. Other names include `mirror`, `light`, `study`, `shelf`, `mac`, `lyrics`, `volume` and `control:music`.
 
 ```bash
 LAMHA_DEMO=expanded /Applications/Lamha.app/Contents/MacOS/Lamha
@@ -261,5 +285,5 @@ LAMHA_DEMO=expanded /Applications/Lamha.app/Contents/MacOS/Lamha
 ---
 
 <div align="center">
-<sub>The screenshots show the real app with sample music, events and files (the Mac stats are real readings), placed on a drawn background.</sub>
+<sub>The screenshots show the real app with sample music, events, files and a drawn camera picture (the Mac stats are real readings), placed on a drawn background.</sub>
 </div>

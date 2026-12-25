@@ -228,6 +228,7 @@ struct ExpandedView: View {
             case .study: full(StudyCard())
             case .mac: MacCard()
             case .clips: ClipboardCard()
+            case .mirror: MirrorCard()
             }
         }
         .padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 14)

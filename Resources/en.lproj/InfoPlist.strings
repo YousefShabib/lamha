@@ -1,3 +1,6 @@
 "NSAppleEventsUsageDescription" = "Shows the current song and controls Spotify and Music.";
 "NSBluetoothAlwaysUsageDescription" = "Turns Bluetooth off and on with airplane mode.";
 "NSCalendarsFullAccessUsageDescription" = "Shows your upcoming events in the notch.";
+"NSCameraUsageDescription" = "Shows you in the notch mirror and takes your photos.";
+"NSMicrophoneUsageDescription" = "Shows the microphone level in the mirror. Nothing is recorded.";
+"NSDesktopFolderUsageDescription" = "Saves the photos you choose to the Desktop.";

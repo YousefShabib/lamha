@@ -16,4 +16,8 @@
 <key>NSAppleEventsUsageDescription</key><string>Shows the current song and controls Spotify and Music.</string>
 <key>NSBluetoothAlwaysUsageDescription</key><string>Turns Bluetooth off and on with airplane mode.</string>
 <key>NSCalendarsFullAccessUsageDescription</key><string>Shows your upcoming events in the notch.</string>
+<key>NSCameraUseContinuityCameraDeviceType</key><true/>
+<key>NSCameraUsageDescription</key><string>Shows you in the notch mirror and takes your photos.</string>
+<key>NSMicrophoneUsageDescription</key><string>Shows the microphone level in the mirror. Nothing is recorded.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Saves the photos you choose to the Desktop.</string>
 </dict></plist>

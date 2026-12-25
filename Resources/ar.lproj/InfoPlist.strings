@@ -1,3 +1,6 @@
 "NSAppleEventsUsageDescription" = "لعرض الأغنية الحالية والتحكم في Spotify و Music.";
 "NSBluetoothAlwaysUsageDescription" = "لإطفاء البلوتوث وتشغيله مع وضع الطيران.";
 "NSCalendarsFullAccessUsageDescription" = "لعرض مواعيدك القادمة في النوتش.";
+"NSCameraUsageDescription" = "لعرض صورتك في مرآة النوتش وتصويرك.";
+"NSMicrophoneUsageDescription" = "لعرض مستوى المايك في المرآة. ما بينسجّل إشي.";
+"NSDesktopFolderUsageDescription" = "لحفظ الصور اللي بتختارها على سطح المكتب.";

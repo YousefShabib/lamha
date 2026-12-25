@@ -35,7 +35,7 @@ enum Prefs {
         "replaceSystemHUD": false, "haptics": true, "showModes": true, "showLyrics": true,
         "showIcon": true, "showWaves": true,
         "language": Lang.system, "enabled": true, "swipeTracks": true, "studySound": true, "lyricsShift": 0.0,
-        "tabClips": true, "tabShelf": true, "tabStudy": true, "tabMac": true,
+        "tabMirror": true, "tabClips": true, "tabShelf": true, "tabStudy": true, "tabMac": true,
     ]
     /// The main switch. While it is off every feature reads as off, whatever its own setting says.
     static var enabled: Bool { UserDefaults.standard.bool(forKey: "enabled") }
@@ -45,8 +45,10 @@ enum Prefs {
 @MainActor final class NotchModel: ObservableObject {
     static let shared = NotchModel()
 
-    @Published var expanded = false
-    @Published var page = Page.home
+    @Published var expanded = false { didSet { MirrorService.shared.setActive(mirrorOpen) } }
+    @Published var page = Page.home { didSet { MirrorService.shared.setActive(mirrorOpen) } }
+    /// The mirror stays open while the pointer is elsewhere: a click outside or a swipe up closes it.
+    var mirrorOpen: Bool { expanded && page == .mirror }
     @Published var hovering = false
     @Published var hud: HUD?
     @Published var notch = CGSize(width: 185, height: 33)
@@ -56,7 +58,7 @@ enum Prefs {
     @Published var swipe: CGFloat = 0
     static let maxSwipe: CGFloat = 28
 
-    static let canvas = CGSize(width: 680, height: 260)
+    static let canvas = CGSize(width: 680, height: 320)
     static let spring = Animation.spring(response: 0.38, dampingFraction: 0.78)
 
     private var hudToken = 0
@@ -87,7 +89,7 @@ enum Prefs {
 
     /// Size of the black body for the current state.
     func bodySize(mediaActive: Bool) -> CGSize {
-        if expanded { return CGSize(width: 580, height: notch.height + 172) }
+        if expanded { return CGSize(width: 580, height: notch.height + (page == .mirror ? MirrorCard.picture.height + 20 : 172)) }
         var s = notch
         if hud != nil { s.width += 210 }
         else { let w = wings(mediaActive: mediaActive); s.width += w.left + w.right }
@@ -117,6 +119,11 @@ enum Prefs {
     func setExpanded(_ value: Bool) {
         guard expanded != value else { return }
         withAnimation(Self.spring) { expanded = value }
+        if !value {      // opening the notch later must not turn the camera on by itself
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+                if let self, !self.expanded, self.page == .mirror { self.page = .home }
+            }
+        }
         if value { tapHaptic(); ShelfService.shared.prune() }
         StatsService.shared.setActive(value)
         if value { MediaService.shared.refresh(); CalendarService.shared.reload(); ModeService.shared.refreshAirplane() }

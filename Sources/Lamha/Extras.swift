@@ -216,11 +216,12 @@ struct ShelfCard: View {
 
 // MARK: Row beside the notch: pages on the left, readings on the right
 enum Page: CaseIterable {
-    case home, clips, shelf, study, mac
+    case home, mirror, clips, shelf, study, mac
     /// The home page is always there; the others can be hidden in the control window.
     var key: String? {
         switch self {
         case .home: return nil
+        case .mirror: return "tabMirror"
         case .clips: return "tabClips"
         case .shelf: return "tabShelf"
         case .study: return "tabStudy"
@@ -231,6 +232,7 @@ enum Page: CaseIterable {
     var icon: String {
         switch self {
         case .home: return "music.note.house.fill"
+        case .mirror: return "camera.fill"
         case .clips: return "doc.on.clipboard.fill"
         case .shelf: return "tray.fill"
         case .study: return "book.fill"
@@ -240,6 +242,7 @@ enum Page: CaseIterable {
     var name: String {
         switch self {
         case .home: return L("الرئيسية", "Home")
+        case .mirror: return L("المرآة", "Mirror")
         case .clips: return L("النسخ", "Clipboard")
         case .shelf: return L("رف الملفات", "File shelf")
         case .study: return L("الدراسة", "Study")
@@ -254,12 +257,12 @@ struct TopRow: View {
     @ObservedObject var shelf = ShelfService.shared
     var body: some View {
         HStack(spacing: 0) {
-            HStack(spacing: 4) {
+            HStack(spacing: 2) {
                 ForEach(Page.visible, id: \.self) { p in
                     Button { withAnimation(NotchModel.spring) { model.page = p } } label: {
                         Image(systemName: p.icon).font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(model.page == p ? AnyShapeStyle(Look.accent) : AnyShapeStyle(.white.opacity(0.5)))
-                            .frame(width: 31, height: 22)
+                            .frame(width: 28, height: 22)
                             .background(.white.opacity(model.page == p ? 0.12 : 0), in: Capsule()).contentShape(Capsule())
                     }.buttonStyle(.plain).help(p.name).accessibilityLabel(p.name)
                 }

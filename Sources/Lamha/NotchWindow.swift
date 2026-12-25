@@ -8,6 +8,10 @@ final class NotchPanel: NSPanel {
     override func constrainFrameRect(_ r: NSRect, to screen: NSScreen?) -> NSRect { r }
 }
 
+extension NSScreen {
+    static var withNotch: NSScreen? { screens.first { $0.safeAreaInsets.top > 0 } ?? main }
+}
+
 final class ClickThroughHost<V: View>: NSHostingView<V> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
@@ -51,6 +55,10 @@ final class ClickThroughHost<V: View>: NSHostingView<V> {
         let moves: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged]
         if let m = NSEvent.addGlobalMonitorForEvents(matching: moves, handler: { [weak self] _ in
             MainActor.assumeIsolated { self?.track() }
+        }) { monitors.append(m) }
+        // The mirror waits for a click in another app. Lamha's own windows, like the large photo, do not close it.
+        if let m = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown, handler: { [weak self] _ in
+            MainActor.assumeIsolated { if let self, !self.pinned, self.model.mirrorOpen, !self.isInside() { self.model.setExpanded(false) } }
         }) { monitors.append(m) }
         // A swipe that starts right as the pointer arrives still goes to the app underneath, so listen there too.
         if let m = NSEvent.addGlobalMonitorForEvents(matching: .scrollWheel, handler: { [weak self] e in
@@ -114,7 +122,7 @@ final class ClickThroughHost<V: View>: NSHostingView<V> {
     }
 
     private func place() {
-        guard let screen = NSScreen.screens.first(where: { $0.safeAreaInsets.top > 0 }) ?? NSScreen.main else { return }
+        guard let screen = NSScreen.withNotch else { return }
         if let l = screen.auxiliaryTopLeftArea, let r = screen.auxiliaryTopRightArea {
             model.notch = CGSize(width: r.minX - l.maxX, height: screen.safeAreaInsets.top)
         } else {
@@ -146,7 +154,7 @@ final class ClickThroughHost<V: View>: NSHostingView<V> {
             scheduleOpen()
         } else {
             leaveTimer?.invalidate(); leaveTimer = nil
-            later(0.22) { $0.model.setExpanded(false) }
+            later(0.22) { if !$0.model.mirrorOpen { $0.model.setExpanded(false) } }
         }
     }
 

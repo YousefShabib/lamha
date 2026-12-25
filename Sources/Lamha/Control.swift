@@ -1,3 +1,4 @@
+import AVFoundation
 import AppKit
 import ServiceManagement
 import SwiftUI
@@ -247,18 +248,23 @@ private struct AccessPane: View {
     @ObservedObject private var cal = CalendarService.shared
     @ObservedObject private var modes = ModeService.shared
     @State private var trusted = AXIsProcessTrusted()
+    @State private var camera = AVCaptureDevice.authorizationStatus(for: .video) == .authorized
     private let tick = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
     var body: some View {
         Form {
             Section {
                 row(L("تسهيلات الاستخدام", "Accessibility"), L("حتى تتحكم كبسات الصوت والسطوع بمؤشر النوتش.", "Lets the volume and brightness keys drive the notch."), trusted, "Privacy_Accessibility")
+                row(L("الكاميرا", "Camera"), L("للمرآة والصور. بتشتغل بس وتاب المرآة مفتوح.", "For the mirror and photos. It only runs while the Mirror tab is open."), camera, "Privacy_Camera") {
+                    if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined { AVCaptureDevice.requestAccess(for: .video) { _ in } }
+                    else { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")!) }
+                }
                 row(L("التقويم", "Calendar"), L("حتى تظهر مواعيدك في النوتش.", "Shows your events in the notch."), cal.granted, "Privacy_Calendars") { cal.request() }
                 row(L("الوصول الكامل للقرص (اختياري)", "Full Disk Access (optional)"), L("حتى يظهر اسم وضع التركيز بالضبط.", "Shows the exact name of the active Focus."), modes.canReadNames, "Privacy_AllFiles")
                 row(L("التحكم بـ Spotify و Music", "Control Spotify and Music"), L("بتلاقيه تحت «الأتمتة».", "Listed under Automation."), !MediaService.shared.accessDenied, "Privacy_Automation")
             } footer: { Text(L("الأذونات بتتغيّر من إعدادات النظام بس، وبتضل محفوظة لما تطفي Lamha.", "Permissions only change in System Settings, and are kept while Lamha is off.")).font(.caption).foregroundStyle(.secondary) }
         }
         .onAppear { cal.reload() }
-        .onReceive(tick) { _ in trusted = AXIsProcessTrusted() }
+        .onReceive(tick) { _ in trusted = AXIsProcessTrusted(); camera = AVCaptureDevice.authorizationStatus(for: .video) == .authorized }
     }
     private func row(_ name: String, _ why: String, _ ok: Bool, _ pane: String, ask: (() -> Void)? = nil) -> some View {
         HStack {
