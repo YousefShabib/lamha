@@ -10,6 +10,7 @@
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 ![English and Arabic](https://img.shields.io/badge/language-English%20%7C%20العربية-FF9F6B)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [Features](#features) · [Install](#install) · [Set up](#set-up) · [Gestures](#gestures) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting) · [FAQ](#faq)
 
@@ -215,7 +216,7 @@ Not every song has synced lyrics on lrclib.net. If they are early or late, adjus
 ## FAQ
 
 **Is Lamha free?**
-Yes. You build it yourself from the source in this repository.
+Yes. It is free and open source under the [MIT license](LICENSE).
 
 **Does it work on a Mac without a notch?**
 Yes. It draws a notch-sized shape at the top of the main screen.
@@ -252,6 +253,10 @@ To look at one state without real data, quit Lamha and start a demo. Other names
 ```bash
 LAMHA_DEMO=expanded /Applications/Lamha.app/Contents/MacOS/Lamha
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Yousef Shabib
 
 ---
 
