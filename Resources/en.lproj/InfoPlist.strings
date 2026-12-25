@@ -1,0 +1,3 @@
+"NSAppleEventsUsageDescription" = "Shows the current song and controls Spotify and Music.";
+"NSBluetoothAlwaysUsageDescription" = "Turns Bluetooth off and on with airplane mode.";
+"NSCalendarsFullAccessUsageDescription" = "Shows your upcoming events in the notch.";
